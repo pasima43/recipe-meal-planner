@@ -17,7 +17,9 @@ export function createRecipeCard(recipe) {
 
   const link = document.createElement("a");
   link.className = "btn btn--primary";
-  link.href = `recipe.html?id=${recipe.id}`;
+  // Spoonacular results have no source, so we use "spoonacular" for them
+  const source = recipe.source || "spoonacular";
+  link.href = `recipe.html?id=${recipe.id}&source=${source}`;
   link.textContent = "View recipe";
 
   body.append(title, link);
@@ -47,7 +49,10 @@ export function createRecipeDetails(recipe) {
   image.alt = recipe.title;
 
   const info = document.createElement("p");
-  info.textContent = `Ready in ${recipe.readyInMinutes} minutes | Serves ${recipe.servings}`;
+  // TheMealDB has no cooking time, so we only show this line when we have it
+  if (recipe.readyInMinutes) {
+    info.textContent = `Ready in ${recipe.readyInMinutes} minutes | Serves ${recipe.servings}`;
+  }
 
   const ingredientsHeading = document.createElement("h2");
   ingredientsHeading.textContent = "Ingredients";

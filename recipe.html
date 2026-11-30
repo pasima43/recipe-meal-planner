@@ -39,6 +39,38 @@
         aria-live="polite"
       ></p>
       <article id="recipe-details" class="recipe-details"></article>
+
+      <!-- Form to add this recipe to the weekly plan. It stays hidden until the recipe has loaded. -->
+      <form id="plan-form" class="plan-form" hidden>
+        <h2>Add to meal plan</h2>
+
+        <label for="plan-day">Day</label>
+        <select id="plan-day" name="day">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+
+        <label for="plan-meal">Meal</label>
+        <select id="plan-meal" name="meal">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+        </select>
+
+        <button type="submit" class="btn btn--primary">Add to plan</button>
+        <p id="plan-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Button to save this recipe in the favorites list -->
+      <button type="button" id="favorite-button" class="btn" hidden>
+        Save to favorites
+      </button>
+      <p id="favorite-message" role="status" aria-live="polite"></p>
     </main>
 
     <footer class="site-footer">
