@@ -16,7 +16,7 @@
     />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/animations.css" />
-    <script type="module" src="js/main.js" defer></script>
+    <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -44,23 +44,12 @@
       <form id="plan-form" class="plan-form" hidden>
         <h2>Add to meal plan</h2>
 
+        <!-- The options are filled in by main.js from data/categories.json -->
         <label for="plan-day">Day</label>
-        <select id="plan-day" name="day">
-          <option value="Monday">Monday</option>
-          <option value="Tuesday">Tuesday</option>
-          <option value="Wednesday">Wednesday</option>
-          <option value="Thursday">Thursday</option>
-          <option value="Friday">Friday</option>
-          <option value="Saturday">Saturday</option>
-          <option value="Sunday">Sunday</option>
-        </select>
+        <select id="plan-day" name="day"></select>
 
         <label for="plan-meal">Meal</label>
-        <select id="plan-meal" name="meal">
-          <option value="Breakfast">Breakfast</option>
-          <option value="Lunch">Lunch</option>
-          <option value="Dinner">Dinner</option>
-        </select>
+        <select id="plan-meal" name="meal"></select>
 
         <button type="submit" class="btn btn--primary">Add to plan</button>
         <p id="plan-message" role="status" aria-live="polite"></p>

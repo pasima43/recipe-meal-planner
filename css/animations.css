@@ -1,0 +1,79 @@
+/* animations.css - Recipe and Meal Planner */
+
+/* ----- Fade in and slide up ----- */
+/* Used when recipe cards and recipe pages appear */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Each recipe card fades in when the results show.
+   "backwards" applies only the start of the animation,
+   so the hover lift below still works afterwards. */
+.recipe-card {
+  animation: fade-in-up 0.5s ease backwards;
+}
+
+/* The recipe details card fades in too */
+.recipe-details {
+  animation: fade-in-up 0.5s ease both;
+}
+
+/* ----- Hover effects ----- */
+/* Cards lift up a little and the shadow grows */
+.recipe-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons grow slightly and change to a dark orange */
+.btn {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background-color: var(--orange-dark);
+  border-color: var(--orange-dark);
+  color: var(--white);
+}
+
+/* ----- Loading dots ----- */
+/* The status message blinks three times when it changes, for example "Searching..." */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.status:not(:empty) {
+  animation: blink 1.2s ease-in-out 3;
+}
+
+/* ----- Respect the user's settings ----- */
+/* If the user asked their device for less motion, turn the animations off */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

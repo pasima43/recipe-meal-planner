@@ -1,0 +1,338 @@
+/* styles.css - Recipe and Meal Planner */
+
+/* ===== Colors and fonts used on every page ===== */
+:root {
+  --green: #2e7d32;
+  --orange: #f57c00;
+  /* A darker orange. White text on it is easy to read. */
+  --orange-dark: #b34700;
+  --cream: #fff8e1;
+  --white: #ffffff;
+  --text: #263238;
+  /* A dark red, so small red text is easy to read */
+  --red: #c62828;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+}
+
+/* ===== Base styles ===== */
+
+/* Make every box include its padding in its width */
+* {
+  box-sizing: border-box;
+}
+
+/* Page background, text color and font.
+   The page is a column: header, content, footer.
+   min-height makes the footer stay at the bottom of the window. */
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Headings use the heading font */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+/* Links use the main green */
+a {
+  color: var(--green);
+}
+
+/* ===== Header ===== */
+.site-header {
+  background-color: var(--green);
+  color: var(--white);
+  padding: 1rem;
+}
+
+.site-header__logo {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+/* The menu links sit in a row */
+.site-header__nav ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header__nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 0.2rem;
+}
+
+/* The page you are on gets an orange line under it */
+.site-header__nav a[aria-current="page"] {
+  border-bottom: 3px solid var(--orange);
+}
+
+/* ===== Main content area ===== */
+
+/* flex: 1 makes the content take the free space, which pushes the footer down */
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  flex: 1;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background-color: var(--green);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--green);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The main button is filled green */
+.btn--primary {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+/* ===== Search form ===== */
+.search__form label,
+.filter label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+/* The input and the Search button sit side by side */
+.search__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type="search"],
+select {
+  padding: 0.6rem;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background-color: var(--white);
+}
+
+/* The search box takes all the free space in its row */
+input[type="search"] {
+  flex: 1;
+}
+
+#surprise-button {
+  margin: 1rem 0;
+}
+
+.filter {
+  margin-bottom: 1rem;
+}
+
+/* ===== Status message ("Searching...", errors, counts) ===== */
+.status {
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+
+/* ===== Recipe cards ===== */
+
+/* One column on phones. Wider screens get more columns below. */
+.results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.recipe-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* object-fit: cover crops the picture to fill the box without stretching it */
+.recipe-card__image {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.recipe-card__body {
+  padding: 1rem;
+}
+
+.recipe-card__title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+/* Tablets: 2 columns */
+@media (min-width: 600px) {
+  .results {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Computers: 3 columns */
+@media (min-width: 900px) {
+  .results {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .recipe-card__image {
+    height: 180px;
+  }
+}
+
+/* ===== Recipe details page ===== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.recipe-details {
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 1.5rem;
+}
+
+.recipe-details__image {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+}
+
+/* ===== Add to plan form and favorites button ===== */
+.plan-form {
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.plan-form label {
+  font-weight: 600;
+  margin-right: 0.3rem;
+}
+
+.plan-form select {
+  margin-right: 1rem;
+}
+
+#favorite-button {
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Meal plan table ===== */
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.plan-table caption {
+  text-align: left;
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+
+.plan-table th,
+.plan-table td {
+  border: 1px solid #cfd8dc;
+  padding: 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* The table header row is green with white text */
+.plan-table thead th {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+/* The Remove buttons are small and red */
+.plan-remove,
+.favorite-remove {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ===== Shopping list ===== */
+.shopping {
+  margin-top: 2rem;
+}
+
+/* ===== Favorites list ===== */
+
+/* Each favorite is a white card with a shadow */
+.favorites-list {
+  list-style: none;
+  padding: 0;
+}
+
+.favorites-list li {
+  background-color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.favorites-list a {
+  font-weight: 600;
+}
+
+/* ===== Small screens ===== */
+
+/* On phones a wide table can be scrolled sideways instead of breaking the page */
+@media (max-width: 599px) {
+  .plan-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

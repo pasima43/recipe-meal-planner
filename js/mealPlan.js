@@ -7,17 +7,25 @@ import { showMessage } from "./utils.js";
 // The name we save the plan under in local storage
 const PLAN_KEY = "mealPlan";
 
-// The days and meals shown in the table
-const DAYS = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
-const MEALS = ["Breakfast", "Lunch", "Dinner"];
+// The days and meals shown in the table.
+// They start empty and are filled from data/categories.json.
+let DAYS = [];
+let MEALS = [];
+
+// Load the days and meals from the JSON file.
+// We also return them, so other files can use them too.
+export async function loadDaysAndMeals() {
+  const response = await fetch("data/categories.json");
+
+  if (!response.ok) {
+    throw new Error("Could not load the days and meals.");
+  }
+
+  const data = await response.json();
+  DAYS = data.days;
+  MEALS = data.meals;
+  return data;
+}
 
 // Get the whole plan. If nothing is saved yet, we get an empty object.
 export function getPlan() {
@@ -174,8 +182,8 @@ if (planBody) {
   // Put the current year in the footer
   document.querySelector("#year").textContent = new Date().getFullYear();
 
-  // Show the saved plan
-  showPlan();
+  // Load the days and meals from the JSON file, then show the saved plan
+  loadDaysAndMeals().then(showPlan);
 
   // The "Clear week" button saves an empty plan
   // The "Make shopping list" button builds the list

@@ -1,3 +1,6 @@
+// main.js
+// Connects the pages to the data. It runs on the search page and on the recipe page.
+
 import { searchRecipes, getRecipeDetails } from "./spoonacularAPI.js";
 import {
   getMealDetails,
@@ -6,13 +9,17 @@ import {
   getRandomMeal,
 } from "./mealDbAPI.js";
 import { showRecipeCards, createRecipeDetails } from "./recipeCard.js";
-import { addToPlan } from "./mealPlan.js";
+import { addToPlan, loadDaysAndMeals } from "./mealPlan.js";
 import { showMessage } from "./utils.js";
 import { addToFavorites } from "./favorites.js";
 
+// The message area where we show "Searching...", errors and results
 const statusMessage = document.querySelector("#status-message");
+
+// Put the current year in the footer
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+// Set up the search page. "form" is the search form.
 function initSearchPage(form) {
   const input = document.querySelector("#search-input");
   const results = document.querySelector("#results");
@@ -21,9 +28,15 @@ function initSearchPage(form) {
   setupCategoryFilter(results);
   setupSurpriseButton();
 
+  // When the user sends the form, search for the recipes
   form.addEventListener("submit", async (event) => {
+    // Stop the page from reloading
     event.preventDefault();
+
+    // Read the search words and remove extra spaces
     const query = input.value.trim();
+
+    // Do nothing if the box is empty
     if (!query) return;
 
     statusMessage.textContent = "Searching...";
@@ -32,14 +45,17 @@ function initSearchPage(form) {
     try {
       const recipes = await searchRecipes(query);
 
+      // Tell the user when nothing was found
       if (recipes.length === 0) {
         statusMessage.textContent = `No recipes found for "${query}".`;
         return;
       }
 
+      // Show how many recipes were found, then show the cards
       statusMessage.textContent = `Showing ${recipes.length} recipes for "${query}".`;
       showRecipeCards(recipes, results);
     } catch (error) {
+      // If something went wrong, show the error message
       statusMessage.textContent = error.message;
     }
   });
@@ -51,6 +67,7 @@ function setupSurpriseButton() {
   const button = document.querySelector("#surprise-button");
 
   button.addEventListener("click", async () => {
+    // Tell the user we are working on it
     statusMessage.textContent = "Finding a surprise...";
 
     try {
@@ -90,6 +107,7 @@ async function setupCategoryFilter(results) {
     // Do nothing if the user picked "Choose a category"
     if (!category) return;
 
+    // Tell the user we are working on it, and clear the old cards
     statusMessage.textContent = "Loading meals...";
     results.replaceChildren();
 
@@ -112,11 +130,42 @@ async function setupCategoryFilter(results) {
   });
 }
 
+// Fill the Day and Meal lists with the options from the JSON file.
+async function fillPlanLists() {
+  const daySelect = document.querySelector("#plan-day");
+  const mealSelect = document.querySelector("#plan-meal");
+
+  try {
+    const data = await loadDaysAndMeals();
+
+    // Add one option for each day
+    data.days.forEach((day) => {
+      const option = document.createElement("option");
+      option.value = day;
+      option.textContent = day;
+      daySelect.append(option);
+    });
+
+    // Add one option for each meal
+    data.meals.forEach((meal) => {
+      const option = document.createElement("option");
+      option.value = meal;
+      option.textContent = meal;
+      mealSelect.append(option);
+    });
+  } catch (error) {
+    statusMessage.textContent = error.message;
+  }
+}
+
 // Connect the "Add to plan" form on the recipe page.
 // "recipe" is the recipe that is being shown.
 function setupPlanForm(recipe) {
   const form = document.querySelector("#plan-form");
   const message = document.querySelector("#plan-message");
+
+  // Fill the Day and Meal lists from data/categories.json
+  fillPlanLists();
 
   // Show the form (it is hidden until the recipe has loaded)
   form.hidden = false;
@@ -156,9 +205,12 @@ function setupFavoriteButton(recipe) {
   });
 }
 
+// Set up the recipe page. "container" is the area where the recipe is shown.
 async function initRecipePage(container) {
+  // Read the recipe id from the page address (recipe.html?id=123)
   const id = new URLSearchParams(window.location.search).get("id");
 
+  // If there is no id, there is no recipe to show
   if (!id) {
     statusMessage.textContent = "No recipe selected. Go back and pick one.";
     return;
@@ -170,6 +222,7 @@ async function initRecipePage(container) {
     // The link says source=mealdb when the recipe comes from TheMealDB
     const source = new URLSearchParams(window.location.search).get("source");
 
+    // Get the recipe from the right API, and remember where it came from
     let recipe;
     if (source === "mealdb") {
       recipe = await getMealDetails(id);
@@ -178,16 +231,25 @@ async function initRecipePage(container) {
       recipe = await getRecipeDetails(id);
       recipe.source = "spoonacular";
     }
+
+    // Put the recipe name in the browser tab
     document.title = `${recipe.title} | Recipe and Meal Planner`;
+
+    // Show the recipe, then connect the plan form and the favorites button
     container.replaceChildren(createRecipeDetails(recipe));
     setupPlanForm(recipe);
     setupFavoriteButton(recipe);
+
+    // The recipe is loaded, so clear the "Loading recipe..." message
     statusMessage.textContent = "";
   } catch (error) {
+    // If something went wrong, show the error message
     statusMessage.textContent = error.message;
   }
 }
 
+// Check which page we are on. Only the search page has the search form,
+// and only the recipe page has the recipe area.
 const searchForm = document.querySelector("#search-form");
 const recipeDetails = document.querySelector("#recipe-details");
 
